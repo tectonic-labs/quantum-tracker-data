@@ -18,7 +18,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | N/A | ➖ | Not Applicable |
 | Crypto Agility | No | ❌ | Not Engaged |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | No | ❌ | Not Engaged |
 | Contract PQC Support | Yes-but | *️⃣ | In Progress |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -48,9 +48,10 @@ Nightly hard-codes its signing schemes — Ed25519 for Solana, Aptos, Sui, and N
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-Protocol PQC does not apply because none of the chains Nightly supports today exposes an active protocol-level post-quantum signature scheme that the wallet could sign user transactions with. Across Nightly's SVM, Move-VM, EVM, Polkadot/Substrate, Bitcoin, and other supported chains, user transactions are authorized with Ed25519, sr25519, or secp256k1 ECDSA. Nightly's catalogue includes Algorand, which uses a post-quantum scheme for in-protocol state proofs, but Algorand user transactions remain Ed25519 and Nightly signs them with Ed25519. With no protocol-level PQC signing path available on any supported chain, there is nothing for this column to measure.
+**Rating: No** ❌
+
+Nightly supports NEAR (optional ML-DSA-65 keys on mainnet since 20 July 2026), Sui (optional ML-DSA-65 signatures on mainnet since 9 December 2026) and Algorand (native Falcon-1024 accounts on mainnet since August 2026). These chains now accept a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that Nightly signs with these schemes or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -76,7 +77,7 @@ No public security-disclosure venue and no published wallet-software audit repor
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

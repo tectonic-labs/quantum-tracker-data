@@ -13,103 +13,82 @@
 
 | Category | Grade | Icon | Status |
 |----------|:-----:|:----:|--------|
-| Transaction Signatures | C | 🗺️ | Roadmapped |
-| Consensus | F | ❌ | Not Discussed |
-| P2P Networking | F | ❌ | Not Discussed |
-| On-Chain Logic | F | ❌ | Not Discussed |
-| Other Features | F | ❌ | Not Discussed |
+| Transaction Signatures | A | ✅ | Shipped |
+| Consensus | C | 🗺️ | Roadmapped |
+| P2P Networking | D | ⚠️ | Discussed |
+| On-Chain Logic | D | ⚠️ | Discussed |
+| Other Features | C | 🗺️ | Roadmapped |
 | EC Sunset | F | ❌ | Not Discussed |
 
-Sui's PQC posture is early-stage. The only concrete work is happening in [fastcrypto](https://github.com/MystenLabs/fastcrypto), Mysten Labs' cryptographic library: FIPS 205 (SLH-DSA) building blocks — WOTS+, FORS, XMSS, and Hypertree — were merged on `main` in April 2026 behind an `experimental` feature flag. However, a PR implementing the top-level sign/verify API was closed without merge on 2026-05-06, leaving no callable SLH-DSA interface. No Sui Improvement Proposals (SIPs) for PQC integration have been filed. The remaining categories — consensus, networking, on-chain logic, and zkLogin — have no disclosed PQC plans.
+Sui went from early library work to a live mainnet feature in 2026. After announcing its post-quantum plan in August, Sui shipped optional **ML-DSA-65** signatures for user transactions: devnet in October, testnet on 26 November, and [mainnet on 9 December 2026](https://sui.io/blog/post-quantum-signatures-mainnet). Existing accounts can switch to a post-quantum key through address aliases, keeping the same address and assets, and the new keys can be derived from the recovery phrase users already hold.
+
+The rest of the stack has dated plans rather than shipped code. Validators are due to move block and checkpoint signing to **ML-DSA-44** in February 2027, a post-quantum version of zkLogin is targeted for the first quarter of 2027, and hash-based **SLH-DSA** is being offered through Move smart-contract vaults. Post-quantum signatures are optional, and Sui has not announced any plan to retire its elliptic-curve schemes.
 
 ## Proposed and Implemented PQC Algorithms
 
 | Algorithm | Replaces | Category | Status |
 |-----------|----------|----------|--------|
-| **SLH-DSA-SHA2-128** (SPHINCS+ / FIPS 205) | Ed25519, secp256k1 | Tx Signatures | Library building blocks merged; top-level API not yet available |
+| **ML-DSA-65** (FIPS 204) | Ed25519, secp256k1, secp256r1 | Tx Signatures | Implemented |
+| **ML-DSA-44** (FIPS 204) | BLS12-381 | Consensus | On Roadmap |
+| **SLH-DSA-SHA2-128s** (FIPS 205) | Ed25519, secp256k1 (high-value vaults) | On-Chain | Discussed |
 
 ## 1. Transaction Signatures
 
-**Grade: C 🗺️**
+**Grade: A ✅**
 
-Sui transactions are signed with Ed25519 (primary), secp256k1 (secondary), or secp256r1 / NIST P-256 (used by zkLogin social-login authentication). MultiSig support allows threshold signatures using any combination of these schemes. All three are broken by Shor's algorithm.
+Sui transactions have been signed with Ed25519, secp256k1 or secp256r1, with MultiSig combining any of these. Sui's signature architecture registers each scheme with its own flag, which made adding a new one a contained change.
 
-Sui's signature architecture is extensible — new signature schemes can be added by registering a new scheme identifier and verification logic. This is a structural advantage for eventual PQC adoption.
+**Current state.** **ML-DSA-65** user signatures are [live on mainnet](https://sui.io/blog/post-quantum-signatures-mainnet) as an optional scheme (signature flag 0x07, [protocol version 145](https://cryptobriefing.com/sui-post-quantum-signatures-mainnet/)). Accounts can rotate their authorization key to **ML-DSA-65** through address aliases without changing address or moving assets, and the Sui SDK supports the new scheme. Slush, Mysten's wallet, enables post-quantum addresses in developer mode in December 2026, with a public release planned for January 2027. Ed25519, secp256k1 and secp256r1 continue to work.
 
-The most concrete PQC work is in [fastcrypto](https://github.com/MystenLabs/fastcrypto), the Rust cryptographic library consumed by Sui for signature verification. In April 2026, FIPS 205 (SLH-DSA) building blocks were merged on `main` behind the `experimental` Cargo feature flag:
-
-- [fastcrypto#947](https://github.com/MystenLabs/fastcrypto/pull/947) — WOTS+ one-time signature scheme (merged 2026-04-21)
-- [fastcrypto#950](https://github.com/MystenLabs/fastcrypto/pull/950) — FORS, single-tree XMSS, Hypertree (merged 2026-04-28)
-
-A follow-up PR ([fastcrypto#951](https://github.com/MystenLabs/fastcrypto/pull/951)) implementing the top-level `slh_keygen` / `slh_sign` / `slh_verify` functions and NIST ACVP test vectors was **closed without merge on 2026-05-06** with no public explanation. As a result, the library contains SLH-DSA primitives but no callable signing or verification API.
-
-No SIPs have been filed for PQC transaction signatures. The library-level work indicates research intent but has stalled before producing a usable primitive. There is no published timeline for wiring PQC signatures into the transaction-verification path.
-
-**Current state.** Mainnet transactions are exclusively Ed25519/secp256k1/secp256r1. No test network runs PQC transactions.
-
-**Planned future work.** Monitor fastcrypto for a successor PR to #951. No SIP or protocol-level integration plan has been disclosed.
+**Planned future work.** Broader wallet support, and hardware wallet support in 2027. Sui has also described a multisig option that can require both a classical and an **ML-DSA-65** signature.
 
 ## 2. Consensus
 
-**Grade: F ❌**
+**Grade: C 🗺️**
 
-Sui uses [Mysticeti](https://docs.sui.io/concepts/how-sui-works/consensus), a low-latency BFT consensus protocol evolved from Narwhal/Bullshark. Validators sign blocks using BLS12-381 aggregated signatures. BLS12-381 is a pairing-based elliptic curve scheme broken by Shor's algorithm.
+Sui uses [Mysticeti](https://docs.sui.io/concepts/how-sui-works/consensus), a low-latency BFT consensus protocol. Validators sign blocks and checkpoints with BLS12-381, a pairing-based elliptic-curve scheme.
 
-No PQC alternative for consensus signing has been proposed, discussed, or disclosed.
+**Current state.** Validators still sign with BLS12-381.
 
-**Current state.** BLS12-381 aggregated signatures for all validator operations.
-
-**Planned future work.** None disclosed.
+**Planned future work.** Sui has [committed](https://sui.io/blog/post-quantum-signatures-mainnet) to moving Mysticeti block signing and checkpoint signatures to **ML-DSA-44**, targeted for February 2027.
 
 ## 3. P2P Networking
 
-**Grade: F ❌**
+**Grade: D ⚠️**
 
-Sui runs a custom peer-to-peer networking layer. Node identity is based on secp256k1 keys. Handshake and transport encryption use secp256k1-based protocols. Both are vulnerable to quantum attack via Shor's algorithm.
+Sui runs a custom peer-to-peer networking layer with classical node identity and TLS.
 
-No PQC alternative for node identity or transport has been proposed or disclosed.
+**Current state.** Classical key exchange and node identity.
 
-**Current state.** secp256k1-based node identity and handshake.
-
-**Planned future work.** None disclosed.
+**Planned future work.** Sui has [said](https://sui.io/blog/post-quantum-signatures-mainnet) that core protocols, including TLS, will be made post-quantum in the coming months. No design or date has been published.
 
 ## 4. On-Chain Logic
 
-**Grade: F ❌**
+**Grade: D ⚠️**
 
-Sui uses the Move programming language (Sui Move variant) for smart contracts. Built-in cryptographic modules provide Ed25519, secp256k1, and secp256r1 signature verification, plus SHA3-256, SHA3-512, and Blake2b-256 hashing.
+Sui Move provides built-in modules for Ed25519, secp256k1 and secp256r1 signature verification.
 
-No PQC signature verification is available on-chain, either as a built-in module or as a precompile. While a pure-Move implementation of hash-based signature verification is theoretically possible, it would be prohibitively expensive without native support.
+**Current state.** No post-quantum signature verification is available as a built-in Move module.
 
-**Current state.** EC-only signature verification modules. No PQC on-chain verification.
-
-**Planned future work.** No proposals for PQC precompiles or Move modules have been filed.
+**Planned future work.** Sui's [post-quantum signature design](https://www.sui.io/blog/suis-post-quantum-signature-schemes) offers hash-based **SLH-DSA-SHA2-128s** for high-value assets through Move smart-contract vaults rather than as a native scheme. That work runs at the contract level; no native verification module has been announced.
 
 ## 5. Other Features
 
-**Grade: F ❌**
+**Grade: C 🗺️**
 
-**zkLogin** is Sui's social-login authentication system, enabling users to authenticate using Google, Twitch, and other OpenID providers via zero-knowledge proofs. zkLogin uses [Groth16 SNARKs](https://docs.sui.io/concepts/cryptography/transaction-auth/zklogin) with BN254 elliptic-curve pairings. BN254 is broken by Shor's algorithm.
+**zkLogin** is Sui's social-login authentication system, letting users authenticate with Google, Twitch and other OpenID providers through zero-knowledge proofs. zkLogin uses [Groth16 SNARKs](https://docs.sui.io/concepts/cryptography/transaction-auth/zklogin) over BN254 elliptic-curve pairings. A quantum adversary could forge Groth16 proofs, and the exposure is **retroactive**: historical proofs could be used to link social accounts to on-chain identities.
 
-A quantum adversary could forge Groth16 proofs, impersonating any zkLogin-authenticated user. This break is **retroactive**: historical zkLogin proofs become forgeable, potentially revealing which social accounts were linked to on-chain identities.
+**Current state.** zkLogin remains on Groth16/BN254.
 
-Replacing Groth16 with a quantum-safe proof system (e.g., STARK-based) would require significant protocol changes and user re-authentication.
-
-**Current state.** zkLogin is an active, user-facing feature using Groth16/BN254. No PQC alternative disclosed.
-
-**Planned future work.** No SIPs or public plans for migrating zkLogin to quantum-safe proofs.
+**Planned future work.** A post-quantum zkLogin is [targeted for Q1 2027](https://sui.io/blog/post-quantum-signatures-mainnet). Sui notes it depends on upgrades by external single-sign-on providers and is adding a layer that can adapt to those changes.
 
 ## 6. EC Sunset
 
 **Grade: F ❌**
 
-> Adding PQC alongside EC is not the same as retiring EC. For reference, Sui's PQC-adoption ratings per category are: Tx Signatures 🗺️, Consensus ❌, P2P ❌, On-Chain ❌, Other ❌.
+> Adding PQC alongside EC is not the same as retiring EC. For reference, Sui's PQC-adoption ratings per category are: Tx Signatures ✅, Consensus 🗺️, P2P ⚠️, On-Chain ⚠️, Other 🗺️.
 
-Sui has no published roadmap or timeline for retiring elliptic-curve cryptography from any layer. The extensible signature architecture provides a structural path forward for transaction signatures, but no concrete EC deprecation plan exists.
-
-zkLogin introduces a novel EC dependency (Groth16/BN254) that complicates future migration — it is a user-facing feature tightly coupled to EC-pairing-based proofs and cannot be rotated without protocol changes and re-authentication.
-
-A full EC sunset would require: (1) adding PQC transaction signature schemes, (2) replacing BLS12-381 in consensus, (3) migrating node identity to PQC, (4) replacing zkLogin's proof system, and (5) adding PQC on-chain verification modules.
+Post-quantum signatures on Sui are opt-in, and legacy addresses keep working. Sui has not published any timeline for retiring Ed25519, secp256k1, secp256r1, BLS12-381 or the Groth16-based zkLogin.
 
 **Current state.** No EC removal plans disclosed for any category.
 
@@ -117,23 +96,24 @@ A full EC sunset would require: (1) adding PQC transaction signature schemes, (2
 
 ## Governance
 
-Sui's protocol changes follow the [SIP (Sui Improvement Proposal)](https://github.com/MystenLabs/sui-improvement-proposals) process on GitHub. Core development is led by [Mysten Labs](https://mystenlabs.com), the original team behind the Diem-derived protocol, with oversight from the Sui Foundation.
+Sui's protocol changes follow the [SIP (Sui Improvement Proposal)](https://github.com/MystenLabs/sui-improvement-proposals) process on GitHub. Core development is led by [Mysten Labs](https://mystenlabs.com), with oversight from the Sui Foundation. Protocol features are switched on through versioned protocol upgrades, first on devnet and testnet and then on mainnet.
 
-No PQC-related SIPs have been filed.
+Post-quantum material:
 
-The fastcrypto library, where SLH-DSA work has appeared, is maintained by Mysten Labs and is consumed directly by the Sui node software for cryptographic operations.
+- [Post-quantum signatures on mainnet](https://sui.io/blog/post-quantum-signatures-mainnet): mainnet launch and the roadmap for consensus, checkpoints and zkLogin.
+- [Sui's post-quantum signature schemes](https://www.sui.io/blog/suis-post-quantum-signature-schemes): Mysten Labs' design for **ML-DSA-65** accounts and **SLH-DSA** vaults.
 
 ### References
 
-- [Sui documentation — Signature schemes](https://docs.sui.io/concepts/cryptography/transaction-auth/keys-and-addresses)
-- [Sui documentation — zkLogin](https://docs.sui.io/concepts/cryptography/transaction-auth/zklogin)
-- [Sui documentation — Mysticeti consensus](https://docs.sui.io/concepts/how-sui-works/consensus)
+- [Sui documentation: signature schemes](https://docs.sui.io/concepts/cryptography/transaction-auth/keys-and-addresses)
+- [Sui documentation: zkLogin](https://docs.sui.io/concepts/cryptography/transaction-auth/zklogin)
+- [Sui documentation: Mysticeti consensus](https://docs.sui.io/concepts/how-sui-works/consensus)
 - [fastcrypto repository](https://github.com/MystenLabs/fastcrypto)
 - [Sui Improvement Proposals](https://github.com/MystenLabs/sui-improvement-proposals)
 
 ---
 
-_Generated on 03 Jun 2026 based on information as of 25 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

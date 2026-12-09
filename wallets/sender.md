@@ -19,7 +19,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | N/A | ➖ | Not Applicable |
 | Crypto Agility | No | ❌ | Not Engaged |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | No | ❌ | Not Engaged |
 | Contract PQC Support | Yes-but | *️⃣ | In Progress |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -47,9 +47,10 @@ The wallet clients are closed source, and Sender ships a fixed signer set with n
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-This column rates whether the wallet signs user transactions with a chain's protocol-level post-quantum scheme on a PQC-native chain it supports. None of the chains Sender supports today exposes a protocol-level post-quantum signature scheme for user transactions, so this column does not apply. NEAR Protocol has a published plan to add a post-quantum signing scheme on testnet, but as of the information date for this report that scheme has not activated on mainnet and Sender has not implemented it.
+**Rating: No** ❌
+
+Sender supports NEAR (optional ML-DSA-65 keys on mainnet since 20 July 2026). That chain now accepts a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that Sender signs with it or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -79,7 +80,7 @@ Where post-quantum commitments would surface, the most relevant near-term signal
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

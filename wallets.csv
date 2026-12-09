@@ -1,48 +1,48 @@
 wallet,vendor,category,pqc_stance,crypto_agility,protocol_pqc,contract_pqc_support,offchain_pqc,date_last_updated,audit,report
-MetaMask,Consensys,Software,not-applicable.svg,yes.svg,no.svg,yes-but.svg,no.svg,2026-05-11,,wallets/metamask.md
-Phantom,Phantom,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
-OKX Web3,OKX,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/okx.md
-Trust Wallet,Binance subsidiary,Software,yes.svg,yes.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/trust-wallet.md
+MetaMask,Consensys,Software,not-applicable.svg,yes.svg,no.svg,yes-but.svg,no.svg,2026-12-09,,wallets/metamask.md
+Phantom,Phantom,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,
+OKX Web3,OKX,Software,not-applicable.svg,no.svg,no.svg,yes-but.svg,no.svg,2026-12-09,,wallets/okx.md
+Trust Wallet,Binance subsidiary,Software,yes.svg,yes.svg,no.svg,yes-but.svg,no.svg,2026-12-09,,wallets/trust-wallet.md
 Keplr,Chainapsis,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/keplr.md
 Ronin Wallet,Sky Mavis,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
 Coinbase Wallet,Coinbase,Smart Contract,yes.svg,yes.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,wallets/coinbase-wallet.md
 Rabby,DeBank,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/rabby.md
 Solflare,Solflare Labs,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
 UniSat,UniSat Labs,Software,not-applicable.svg,not-applicable.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/unisat.md
-Backpack,Coral,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,wallets/backpack.md
+Backpack,Coral,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,wallets/backpack.md
 Petra,Aptos Labs,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/petra.md
 Polkadot{.js},Parity Technologies,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/polkadot-js.md
 Yoroi,EMURGO,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
 Xverse,Secret Key Labs,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/xverse.md
 Argent,Argent Labs / Ready,Smart Contract,not-applicable.svg,yes.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/argent.md
-Ctrl,Ctrl (formerly XDEFI),Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
-Martian,Pontem Network,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/martian.md
+Ctrl,Ctrl (formerly XDEFI),Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,
+Martian,Pontem Network,Software,not-applicable.svg,no.svg,no.svg,not-applicable.svg,no.svg,2026-12-09,,wallets/martian.md
 SubWallet,Koni Studio,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/subwallet.md
-Bybit Web3,Bybit,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
+Bybit Web3,Bybit,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,
 Magic Eden Wallet,Magic Eden / Exodus Movement,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
-Exodus,Exodus Movement (NYSE: EXOD),Software,yes-but.svg,no.svg,no.svg,no.svg,no.svg,2026-05-11,,wallets/exodus.md
+Exodus,Exodus Movement (NYSE: EXOD),Software,yes-but.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,wallets/exodus.md
 Leo Wallet,Provable (formerly Demox Labs),Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,wallets/leo.md
 SafePal,SafePal,Hardware,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
 HashPack,HashPack,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/hashpack.md
 Zerion,Zerion (SF),Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/zerion.md
-Coin98,Coin98 Finance,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
-Nightly,Nightly Labs,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/nightly.md
+Coin98,Coin98 Finance,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,
+Nightly,Nightly Labs,Software,not-applicable.svg,no.svg,no.svg,yes-but.svg,no.svg,2026-12-09,,wallets/nightly.md
 Talisman,Talisman,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/talisman.md
-Sender,Sender Labs (Singapore),Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/sender.md
+Sender,Sender Labs (Singapore),Software,not-applicable.svg,no.svg,no.svg,yes-but.svg,no.svg,2026-12-09,,wallets/sender.md
 Eternl,TastenKunst,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
-Crypto.com Onchain,Foris DAX,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
+Crypto.com Onchain,Foris DAX,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,
 Leather,Trust Machines,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/leather.md
 Lace,IOG,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/lace.md
-Gate Web3,Gate.com,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
-MultiversX Wallet,MultiversX,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/multiversx.md
+Gate Web3,Gate.com,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,
+MultiversX Wallet,MultiversX,Software,not-applicable.svg,no.svg,no.svg,yes-but.svg,no.svg,2026-12-09,,wallets/multiversx.md
 MyTonWallet,Anyway Labs,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/mytonwallet.md
 Core,Ava Labs,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
-Math Wallet,Math Global Foundation,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-05-11,,
+Math Wallet,Math Global Foundation,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,
 Plug,Psychedelic,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/plug.md
 Alby,Alby,Software,not-applicable.svg,not-applicable.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/alby.md
-OneKey,OneKey,Hardware,yes.svg,yes-but.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,wallets/onekey.md
+OneKey,OneKey,Hardware,yes.svg,yes-but.svg,no.svg,no.svg,no.svg,2026-12-09,,wallets/onekey.md
 Wombat,Spielworks (Berlin),Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/wombat.md
-Meteor,Meteor Wallet,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/meteor.md
+Meteor,Meteor Wallet,Software,not-applicable.svg,no.svg,yes.svg,yes-but.svg,no.svg,2026-12-09,,wallets/meteor.md
 Wizz,AstroX,Software,not-applicable.svg,not-applicable.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
 Freighter,Stellar Development Foundation,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
 NuFi,Vacuumlabs spin-out,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,wallets/nufi.md
@@ -55,25 +55,25 @@ Bitmask,DIBA,Software,not-applicable.svg,not-applicable.svg,not-applicable.svg,n
 Fin,Coin98 / Ninety Eight,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
 Flow Wallet,Outblock / Flow Foundation,Software,not-applicable.svg,yes-but.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/flow.md
 Suku,Citizens Reserve,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/suku.md
-Fox Wallet,Fox Wallet,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,wallets/fox.md
+Fox Wallet,Fox Wallet,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,wallets/fox.md
 Nabox,Nabox,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
 LOBSTR,Ultra Stellar,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
 Internet Money,Decentralized Innovations LLC,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
-Glass Wallet,Movebase Labs,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
+Glass Wallet,Movebase Labs,Software,not-applicable.svg,no.svg,no.svg,not-applicable.svg,no.svg,2026-12-09,,
 Fearless,Soramitsu,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/fearless.md
 Pali,Pollum / Syscoin Foundation,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
-Klever,Klever (Brazil),Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,wallets/klever.md
+Klever,Klever (Brazil),Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,wallets/klever.md
 Tomo,Tomo Inc.,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
 Concordium Wallet,Concordium Foundation,Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
 Nest Wallet,Nest Technologies HK,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
 Zeal,GRWTH LBS LTD,Smart Contract,not-applicable.svg,yes.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/zeal.md
 Polkagate,PolkaGate,Software,not-applicable.svg,no.svg,not-applicable.svg,yes-but.svg,no.svg,2026-05-11,,wallets/polkagate.md
-Newmoney.AI,Rad Studio Holding,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
+Newmoney.AI,Rad Studio Holding,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,
 Kabila,Soluciones Web3 (Spain),Software,not-applicable.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
-WellDone Wallet,DSRV Labs,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
+WellDone Wallet,DSRV Labs,Software,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,
 Noone,Raias LLC + NO ONE FZCO,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
 Begin,FluidTokens x IAMX,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
-MPCVault,MPCVault,MPC,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
+MPCVault,MPCVault,MPC,not-applicable.svg,no.svg,no.svg,no.svg,no.svg,2026-12-09,,
 Cashtab,Bitcoin ABC,Software,not-applicable.svg,not-applicable.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,
 Freewallet Web3,FRWLT LLC,Software,not-applicable.svg,no.svg,not-applicable.svg,no.svg,no.svg,2026-05-11,,
 DIDWallet,ArcBlock,Identity,yes-but.svg,no.svg,not-applicable.svg,not-applicable.svg,no.svg,2026-05-11,,wallets/didwallet.md

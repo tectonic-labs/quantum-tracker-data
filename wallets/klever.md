@@ -18,7 +18,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | N/A | ➖ | Not Applicable |
 | Crypto Agility | No | ❌ | Not Engaged |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | No | ❌ | Not Engaged |
 | Contract PQC Support | No | ❌ | Not Engaged |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -50,9 +50,10 @@ The wallet's keystore is also fixed to the BIP-39 mnemonic plus BIP-32 HD deriva
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-No chain that Klever supports has a protocol-level post-quantum signature scheme available for user transactions, so this column does not apply. Klever's supported chains — including Bitcoin, Ethereum, TRON, BNB Chain, Solana, Polygon, Cardano, Polkadot, and the in-house KleverChain — all settle user transactions with classical ECDSA or Ed25519 signatures.
+**Rating: No** ❌
+
+Klever supports NEAR (optional ML-DSA-65 keys on mainnet since 20 July 2026) and Sui (optional ML-DSA-65 signatures on mainnet since 9 December 2026). These chains now accept a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that Klever signs with these schemes or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -76,7 +77,7 @@ For security disclosure, the vendor's published path runs through CertiK — inc
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

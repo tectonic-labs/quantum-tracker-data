@@ -24,17 +24,17 @@ Each L1 is counted once per algorithm, in its furthest-along status across every
 
 | Algorithm | Family | Standardization | ✅ | 🧪 | 🔧 | 🗺️ | ⚠️ | L1s |
 |---|---|---|:--:|:--:|:--:|:--:|:--:|:--:|
-| [ML-DSA (Dilithium)](ml-dsa.md) | Lattice (module-LWE) | FIPS 204 | 0 | 2 | 4 | 3 | 14 | 23 |
+| [ML-DSA (Dilithium)](ml-dsa.md) | Lattice (module-LWE) | FIPS 204 | 3 | 2 | 6 | 3 | 10 | 24 |
 | [Falcon (FN-DSA)](falcon.md) | Lattice (NTRU) | FN-DSA / FIPS 206 (draft) | 1 | 1 | 0 | 2 | 9 | 13 |
-| [SLH-DSA (SPHINCS+)](slh-dsa.md) | Hash-based (stateless) | FIPS 205 | 1 | 0 | 2 | 0 | 6 | 9 |
+| [SLH-DSA (SPHINCS+)](slh-dsa.md) | Hash-based (stateless) | FIPS 205 | 2 | 0 | 2 | 1 | 7 | 12 |
 | [LMS / LM-OTS](lms.md) | Hash-based (stateful) | NIST SP 800-208 | 0 | 0 | 0 | 0 | 2 | 2 |
+| [XMSS](xmss.md) | Hash-based (stateful) | NIST SP 800-208 | 0 | 0 | 0 | 1 | 1 | 2 |
 | [IronCAP](ironcap.md) | Code-based (vendor) | Vendor-claimed NIST-aligned | 0 | 0 | 0 | 0 | 1 | 1 |
 | [leanMultisig](leanmultisig.md) | Hash-based (aggregate) | Research (no NIST track) | 0 | 0 | 1 | 0 | 0 | 1 |
 | [leanSig](leansig.md) | Hash-based | Research (no NIST track) | 0 | 0 | 1 | 0 | 0 | 1 |
 | [Raccoon](raccoon.md) | Lattice (masked) | Submitted to NIST additional-signatures call | 0 | 0 | 0 | 0 | 1 | 1 |
 | [Unspecified lattice scheme (Cardano)](unspecified-lattice-scheme.md) | Lattice | Undetermined (research) | 0 | 0 | 0 | 0 | 1 | 1 |
 | [WOTS+](wots.md) | Hash-based (one-time) | RFC 8391 component | 0 | 0 | 0 | 0 | 1 | 1 |
-| [XMSS](xmss.md) | Hash-based (stateful) | NIST SP 800-208 | 0 | 0 | 0 | 0 | 1 | 1 |
 
 ## Other PQC primitives
 
@@ -54,6 +54,6 @@ Key-encapsulation mechanisms, proof systems, and schemes whose algorithm is not 
 
 ---
 
-_Generated on 06 July 2026 from the L1 chain reports in this dataset._
+_Generated on 09 December 2026 from the L1 chain reports in this dataset._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_

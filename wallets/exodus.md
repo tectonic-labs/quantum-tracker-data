@@ -50,9 +50,10 @@ We have found no public information indicating post-quantum migration activity f
 
 ## Protocol PQC
 
+
 **Rating: No** ❌
 
-We have found no public information indicating post-quantum migration activity for Exodus in this column. If we are mistaken and an effort exists that we have missed, we would like to hear about it — see the contact link in the footer.
+Exodus supports Algorand (native Falcon-1024 accounts on mainnet since August 2026). That chain now accepts a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that Exodus signs with it or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -78,7 +79,7 @@ No dated, on-record PQC milestone published by the vendor has been found.
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

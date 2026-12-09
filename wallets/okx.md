@@ -18,7 +18,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | N/A | ➖ | Not Applicable |
 | Crypto Agility | No | ❌ | Not Engaged |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | No | ❌ | Not Engaged |
 | Contract PQC Support | Yes-but | *️⃣ | In Progress |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -48,9 +48,10 @@ The wallet ships a fixed set of signature schemes. New chain or signer support i
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-OKX Web3 supports a wide range of chains, but none of them expose a protocol-level post-quantum signature scheme for user transactions. The wallet signs user transactions on every supported chain with classical schemes (ECDSA secp256k1, Ed25519, and Schnorr/BIP-340 for Bitcoin Taproot). With no supported chain offering an in-protocol post-quantum signing path, this column does not apply.
+**Rating: No** ❌
+
+OKX Wallet supports NEAR (optional ML-DSA-65 keys on mainnet since 20 July 2026) and Sui (optional ML-DSA-65 signatures on mainnet since 9 December 2026). These chains now accept a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that OKX Wallet signs with these schemes or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -78,7 +79,7 @@ Product announcements and explainer content are published through OKX's web3 sit
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

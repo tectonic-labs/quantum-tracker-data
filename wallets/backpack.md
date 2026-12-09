@@ -18,7 +18,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | N/A | ➖ | Not Applicable |
 | Crypto Agility | No | ❌ | Not Engaged |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | No | ❌ | Not Engaged |
 | Contract PQC Support | No | ❌ | Not Engaged |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -48,9 +48,10 @@ Backpack hard-codes its signing schemes — Ed25519 for Solana and Sui, secp256k
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-Protocol PQC does not apply because none of the chains Backpack supports exposes a protocol-level post-quantum signature scheme that the wallet could sign user transactions with. Backpack's supported set — Solana, Sui, Bitcoin, and a cluster of EVM chains — relies on Ed25519 and secp256k1 ECDSA at the protocol layer, and Backpack supports no PQC-native chain. With no protocol-level PQC signing path available on any supported chain, there is nothing for this column to measure.
+**Rating: No** ❌
+
+Backpack supports Sui (optional ML-DSA-65 signatures on mainnet since 9 December 2026). That chain now accepts a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that Backpack signs with it or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -74,7 +75,7 @@ The wallet is open source under GPL-3.0. A `SECURITY.md` file exists in the repo
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 
