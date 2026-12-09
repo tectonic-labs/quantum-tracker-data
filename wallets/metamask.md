@@ -50,9 +50,10 @@ MetaMask's own code can accept a new signature scheme without the vendor shippin
 
 ## Protocol PQC
 
+
 **Rating: No** ❌
 
-We have found no public information indicating post-quantum migration activity for MetaMask in this column. If we are mistaken and an effort exists that we have missed, we would like to hear about it — see the contact link in the footer.
+MetaMask supports through third-party Snaps NEAR (optional ML-DSA-65 keys on mainnet since 20 July 2026), Sui (optional ML-DSA-65 signatures on mainnet since 9 December 2026) and Algorand (native Falcon-1024 accounts on mainnet since August 2026). These chains now accept a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that MetaMask signs with these schemes or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -78,7 +79,7 @@ Security disclosures are handled through a [HackerOne bug bounty program](https:
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

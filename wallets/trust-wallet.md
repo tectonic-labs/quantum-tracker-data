@@ -18,7 +18,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | Yes | ✅ | Shipped |
 | Crypto Agility | Yes | ✅ | Shipped |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | No | ❌ | Not Engaged |
 | Contract PQC Support | Yes-but | *️⃣ | In Progress |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -56,9 +56,10 @@ The Barz smart-contract account is built for swappable signing. It uses the EIP-
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-None of the chains Trust Wallet supports exposes a protocol-level post-quantum signature scheme that the wallet could sign user transactions with, so this column does not apply. Among the supported chains, Algorand uses post-quantum cryptography only inside its in-protocol State Proofs — a validator-side mechanism — while ordinary Algorand user transactions use Ed25519, which is what Trust Wallet signs.
+**Rating: No** ❌
+
+Trust Wallet supports Sui (optional ML-DSA-65 signatures on mainnet since 9 December 2026). That chain now accepts a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that Trust Wallet signs with it or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -86,7 +87,7 @@ The Barz contracts have an audit folder in the public [`trustwallet/barz`](https
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

@@ -19,7 +19,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | N/A | ➖ | Not Applicable |
 | Crypto Agility | No | ❌ | Not Engaged |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | No | ❌ | Not Engaged |
 | Contract PQC Support | Yes-but | *️⃣ | In Progress |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -47,9 +47,10 @@ We have found no public information indicating post-quantum migration activity f
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-The MultiversX wallet products sign on MultiversX, and xPortal additionally signs on Bitcoin, Ethereum, Solana, and several other chains. None of these chains has an activated protocol-level post-quantum transaction signature scheme, and the MultiversX signing surface is Ed25519 ([signing documentation](https://docs.multiversx.com/developers/signing-transactions/)). With no protocol-level post-quantum signing path on any supported chain, this column does not apply.
+**Rating: No** ❌
+
+xPortal / MultiversX Wallet supports Sui (optional ML-DSA-65 signatures on mainnet since 9 December 2026). That chain now accepts a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that xPortal / MultiversX Wallet signs with it or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -83,7 +84,7 @@ A security bug bounty is referenced in general terms, and the MultiversX core ha
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

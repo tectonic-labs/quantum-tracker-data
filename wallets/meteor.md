@@ -19,7 +19,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | N/A | ➖ | Not Applicable |
 | Crypto Agility | No | ❌ | Not Engaged |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | Yes | ✅ | Shipped |
 | Contract PQC Support | Yes-but | *️⃣ | In Progress |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -51,9 +51,14 @@ There is one structural nuance worth noting. NEAR's account model lets a single 
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-Meteor's only natively-signed chain is NEAR Protocol. NEAR does not currently enforce a protocol-level post-quantum signature scheme — its [published plan](https://www.near.org/blog/making-near-protocol-post-quantum-safe) targets an FIPS-204 (ML-DSA) signing scheme on testnet by the end of Q2 2026, which had not activated as of the information cutoff for this report. The other chains Meteor reaches — Aurora and Ethereum — are accessible only as Rainbow Bridge transfer destinations; Meteor does not produce signatures on them. With no chain Meteor signs offering a live protocol-level post-quantum signature scheme, this column does not apply.
+**Rating: Yes** ✅
+
+NEAR added **ML-DSA-65** (FIPS 204) as a third transaction-signature scheme on mainnet on 20 July 2026, alongside Ed25519 and secp256k1. NEAR accounts can hold several access keys, so a post-quantum key can be added to an existing account without moving funds.
+
+**Current state.** Meteor lets users create, import and revoke **ML-DSA-65** keys for their NEAR accounts and sign with them, making it one of the first wallets to ship NEAR's post-quantum signing to users.
+
+**Planned future work.** None announced beyond the shipped feature.
 
 ## Contract PQC Support
 
@@ -81,7 +86,7 @@ Any post-quantum commitment from Meteor would most plausibly surface first on th
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

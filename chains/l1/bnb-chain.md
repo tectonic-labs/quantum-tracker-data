@@ -15,12 +15,12 @@
 |----------|:-----:|:----:|--------|
 | Transaction Signatures | C | 🗺️ | Roadmapped |
 | Consensus | B | 🔧 | In Development |
-| P2P Networking | D | ⚠️ | Discussed |
+| P2P Networking | C | 🗺️ | Roadmapped |
 | On-Chain Logic | B | 🔧 | In Development |
 | Other Features | F | ❌ | Not Discussed |
 | EC Sunset | F | ❌ | Not Discussed |
 
-BNB Smart Chain (BSC) has published a formal [BSC PQC Migration Report](https://bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report) (May 2026) and has an open proof-of-concept pull request — [bnb-chain/bsc#3660](https://github.com/bnb-chain/bsc/pull/3660) — covering transaction signatures, consensus vote aggregation, and on-chain key registry in a single integrated PoC. The chosen algorithm is **ML-DSA-44** (FIPS 204), selected over larger ML-DSA variants for its smaller signature size and faster verification within BSC's 450 ms slot budget. The report documents measured performance impact: native-transfer TPS drops approximately 40% (from 4,973 to 2,997), transaction size grows from 110 bytes to approximately 2.5 KB, and block size grows from approximately 110 KB to approximately 2 MB. The primary bottleneck identified is block byte size and cross-region propagation overhead — not signature verification. No code has merged to mainline yet, no testnet deployment has been announced, and no typical-user tooling (wallets, SDKs) supports PQC signing.
+BNB Smart Chain (BSC) has published a formal [BSC PQC Migration Report](https://bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report) (May 2026) and has an open proof-of-concept pull request — [bnb-chain/bsc#3660](https://github.com/bnb-chain/bsc/pull/3660) — covering transaction signatures, consensus vote aggregation, and on-chain key registry in a single integrated PoC. The chosen algorithm is **ML-DSA-44** (FIPS 204), selected over larger ML-DSA variants for its smaller signature size and faster verification within BSC's 450 ms slot budget. The report documents measured performance impact: native-transfer TPS drops approximately 40% (from 4,973 to 2,997), transaction size grows from 110 bytes to approximately 2.5 KB, and block size grows from approximately 110 KB to approximately 2 MB. The primary bottleneck identified is block byte size and cross-region propagation overhead — not signature verification. On 3 December 2026 BNB Chain followed up with [BEP-713](https://blockonomi.com/bnb-chain-bep-713-unveils-four-phase-post-quantum-roadmap-targets-january-2027-testnet/), a four-phase roadmap covering transaction authorization, network traffic, validator and account keys, and consensus. Its first phase, a signature-verification precompile for smart accounts (BEP-736), is targeted for testnet around January 2027. No mainnet dates have been set, and no typical-user tooling supports PQC signing yet.
 
 ## Proposed and Implemented PQC Algorithms
 
@@ -53,13 +53,14 @@ BSC uses [Parlia](https://github.com/bnb-chain/bsc/blob/master/consensus/parlia/
 
 ## P2P Networking
 
-**Grade: D ⚠️**
 
-BNB Chain inherits Ethereum's devp2p stack — RLPx with ECIES key exchange and secp256k1 node identity. Peer discovery uses Kademlia DHT (discv4 / discv5).
+**Grade: C 🗺️**
 
-**Current state.** All node identity and key exchange is elliptic-curve-based. The bsc#3660 PoC adds a `bsc4` sub-protocol that carries PQ vote messages alongside the existing classical `bsc3` stream — in-repo work attributable to the PQC migration effort — but it does not replace devp2p key exchange, secp256k1 node identity, or transport encryption.
+BNB Chain inherits Ethereum's devp2p stack: RLPx with ECIES key exchange and secp256k1 node identity. Peer discovery uses Kademlia DHT (discv4 / discv5).
 
-**Planned future work.** No proposal for quantum-resistant transport encryption or node identity has been published.
+**Current state.** All node identity and key exchange is elliptic-curve-based. The bsc#3660 proof of concept adds a `bsc4` sub-protocol that carries post-quantum vote messages alongside the classical `bsc3` stream, but it does not replace devp2p key exchange, node identity or transport encryption.
+
+**Planned future work.** [BEP-713](https://cryptobriefing.com/bnb-chain-post-quantum-security-roadmap/) commits to moving network traffic to post-quantum cryptography as one of its four phases, alongside node and validator key upgrades. No scheme or date has been given for the network phase.
 
 ## On-Chain Logic
 
@@ -89,7 +90,7 @@ The BSC EVM exposes the standard Ethereum precompile set: `ecrecover` (secp256k1
 
 **Grade: F ❌**
 
-Adding PQC alongside EC is not the same as retiring EC. For reference, BNB Chain's PQC-adoption ratings per category are: Tx Signatures 🗺️, Consensus 🔧, P2P ⚠️, On-Chain 🔧, Other ❌.
+Adding PQC alongside EC is not the same as retiring EC. For reference, BNB Chain's PQC-adoption ratings per category are: Tx Signatures 🗺️, Consensus 🔧, P2P 🗺️, On-Chain 🔧, Other ❌.
 
 [bsc#3660](https://github.com/bnb-chain/bsc/pull/3660) is structured as additive PQC rather than EC retirement. The classical ECDSA transaction path remains accepted alongside `PQTxType`, the BLS fast-finality path remains alongside `PQVoteAttestation`, all pre-existing precompiles (ecrecover, BN254, BLS12-381) are untouched, and the new `bsc4` sub-protocol runs in parallel with `bsc3`. The [2026 BNB Chain Tech Roadmap](https://www.bnbchain.org/en/blog/tech-roadmap-2026) does not commit to any EC-deprecation milestone.
 
@@ -109,7 +110,7 @@ The [BSC PQC Migration Report](https://bnbchain.org/en/blog/bsc-post-quantum-cry
 
 ---
 
-_Generated on 08 Jun 2026 based on information as of 18 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

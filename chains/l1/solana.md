@@ -13,47 +13,48 @@
 
 | Category | Grade | Icon | Status |
 |----------|:-----:|:----:|--------|
-| Transaction Signatures | D | ⚠️ | Discussed |
-| Consensus | D | ⚠️ | Discussed |
+| Transaction Signatures | C | 🗺️ | Roadmapped |
+| Consensus | C | 🗺️ | Roadmapped |
 | P2P Networking | F | ❌ | Not Discussed |
 | On-Chain Logic | C | 🗺️ | Roadmapped |
 | Other Features | F | ❌ | Not Discussed |
 | EC Sunset | F | ❌ | Not Discussed |
 
-Solana's PQC work is at the discussion and roadmap stage across the board, with no migration shipped or in active flight as of mid-June 2026. A chain-provided **Falcon** verification syscall was proposed in [SIMD-0461](https://github.com/solana-foundation/solana-improvement-documents/pull/461), but it was [closed unmerged on June 17, 2026](https://github.com/solana-foundation/solana-improvement-documents/pull/461) — maintainers paused it pending demand, indicating they would reopen it later, and pointed instead to an application-level (on-chain program) Falcon verifier as the near-term path. The two validator-client syscall efforts that backed it ([firedancer-io/firedancer#9446](https://github.com/firedancer-io/firedancer/pull/9446), a native C implementation from Jump Trading; [anza-xyz/solana-sdk#537](https://github.com/anza-xyz/solana-sdk/pull/537), a liboqs-based draft) are both stale.
+Solana's post-quantum work moved from discussion to a dated plan in December 2026. On 3 December the Solana Foundation published "Solana Is Going Post-Quantum", committing to [post-quantum asset protection on mainnet by 31 March 2027](https://solanacompass.com/news/solana-targets-post-quantum-asset-security-on-mainnet-by-march-31-2027). A native program will let holders pre-register recovery keys under several post-quantum schemes (**Falcon-512**, **ML-DSA-44** and **SLH-DSA-128s**), with a zero-knowledge proof that lets seed-phrase wallets demonstrate ownership without revealing the seed. A second milestone, Quantumglow, replaces the BLS12-381 signatures in consensus with a hash-based scheme by the end of 2027.
 
-The [Solana Foundation's first PQ-named statement](https://solana.com/news/quantum-readiness), published April 27, 2026, frames migration as wallet-scoped: research, then new wallets, then migrate existing wallets. Notably, both core validator client teams — Anza and Firedancer/Jump — have independently converged on **Falcon** (FN-DSA, NIST FIPS 206 IPD) as the candidate scheme, a significant signal. However, the Foundation's statement uses the phrase *"no change is required today or likely anytime soon"* and the roadmap does not commit to a protocol-envelope PQ transaction type. Validator consensus signing, P2P transport, and Turbine block propagation are not mentioned.
+Before that announcement, post-quantum signatures had already run on a private Agave prototype cluster at about 18,500 transactions per second from October 2026. Nothing has reached a public testnet or mainnet yet. Earlier in 2026 a chain-provided **Falcon** verification syscall proposal ([SIMD-0461](https://github.com/solana-foundation/solana-improvement-documents/pull/461)) was closed unmerged; the December milestone table puts a verification syscall back on the Q1 2027 schedule alongside the recovery-key program.
 
 ## Proposed and Implemented PQC Algorithms
 
 | Algorithm | Replaces | Category | Status |
 |-----------|----------|----------|--------|
 | **Falcon / FN-DSA** | Ed25519 | On-Chain (verification syscall) | On Roadmap (SIMD-0461 syscall proposal closed unmerged June 2026; client PRs firedancer#9446 and solana-sdk#537 stale) |
-| **ML-DSA** (Dilithium) | Ed25519 | Tx Signatures | Discussed (Project Eleven prototype testnet, December 2025) |
+| **Falcon-512** (FN-DSA) | Ed25519 (account recovery keys) | Tx Signatures | On Roadmap (recovery-key program, target 31 March 2027) |
+| **ML-DSA-44** (FIPS 204) | Ed25519 (account recovery keys) | Tx Signatures | On Roadmap (recovery-key program, target 31 March 2027) |
+| **SLH-DSA-128s** (FIPS 205) | Ed25519 (account recovery keys) | Tx Signatures | On Roadmap (recovery-key program, target 31 March 2027) |
+| **Ax** (hash-based, XMSS family) | BLS12-381 consensus signatures | Consensus | On Roadmap (Quantumglow, target end-2027) |
 
 ## 1. Transaction Signatures
 
-**Grade: D ⚠️**
 
-Solana transactions are signed exclusively with **Ed25519**. Each Solana account's address is its 32-byte Ed25519 public key, so public keys are exposed at-rest in every account record — unlike Bitcoin's hashed P2PKH addresses or Ethereum's hashed account derivation. All mainnet accounts carry quantum-recoverable public keys.
+**Grade: C 🗺️**
 
-The [Foundation's April 27, 2026 quantum-readiness page](https://solana.com/news/quantum-readiness) names **Falcon** as a candidate signature scheme and outlines a phased plan: research, new wallets, migrate existing wallets. The plan is wallet-scoped — equivalent to the smart-contract-wallet pattern using on-chain verification — and does not commit to a protocol-envelope PQ transaction type. Both Anza and Firedancer/Jump independently selected Falcon/FN-DSA (NIST FIPS 206 IPD) as their candidate algorithm, reducing algorithmic indecision as a future blocker, but the protocol-envelope commitment has not followed. The earlier [Project Eleven partnership](https://www.prnewswire.com/news-releases/project-eleven-to-advance-post-quantum-security-for-the-solana-network-302642847.html) (December 2025) ran a research prototype testnet with **ML-DSA** / Dilithium transactions; it was a research demonstration, not a commitment. Userland constructions like the Winternitz Vault (Blueshift, January 2025) are application-layer programs, not envelope changes.
+Solana transactions are signed exclusively with Ed25519, and each account's address is its Ed25519 public key, so public keys are exposed in every account record.
 
-**Current state.** Mainnet transactions are exclusively Ed25519 at the protocol envelope. No PQ transaction envelope has been proposed in any SIMD.
+**Current state.** Mainnet transactions are Ed25519 only. Post-quantum signatures have run on a private prototype cluster since October 2026, and the multisig provider Squads has tested post-quantum signing, but no public network accepts them yet. Userland constructions such as the Winternitz Vault are application programs, not protocol changes.
 
-**Planned future work.** Foundation-level discussion as of April 2026, plus a research-prototype testnet from the Project Eleven collaboration. No SIMD currently proposes a PQ transaction envelope.
+**Planned future work.** The Solana Foundation's [3 December 2026 plan](https://coincentral.com/solana-targets-march-2027-to-bring-quantum-defenses-to-mainnet-assets/) commits to a native recovery-key program on mainnet by 31 March 2027. Holders will be able to register backup keys under **Falcon-512**, **ML-DSA-44** and **SLH-DSA-128s**, so that if a scheme is broken the network can stop accepting it while owners still control their assets. Exchanges and custodians would register keys for the accounts they manage, and a separate path for keys imported without a seed phrase is still to be detailed.
 
 ## 2. Consensus
 
-**Grade: D ⚠️**
 
-Solana's consensus is [Tower BFT](https://docs.anza.xyz/implemented-proposals/tower-bft), a pBFT variant tied to Proof of History. Every validator vote is signed with the validator's Ed25519 private key under stake-weighted voting and lockout-based fork commitment. The in-flight consensus rewrite, [SIMD-0326 (Alpenglow)](https://github.com/solana-foundation/solana-improvement-documents/pull/326), is non-PQC and continues to use Ed25519/BLS-style aggregate primitives.
+**Grade: C 🗺️**
 
-The Foundation's [April 27 statement](https://solana.com/news/quantum-readiness) acknowledges quantum as a threat at the chain level but does not name any change to validator-vote signing; [secondary coverage](https://www.cryptbull.net/2026/04/28/solana-prepares-for-the-quantum-era-foundation-details-step-by-step-transition/) confirms the plan does not detail consensus-mechanism changes. No SIMD currently proposes PQ consensus signing.
+Solana's consensus is [Tower BFT](https://docs.anza.xyz/implemented-proposals/tower-bft), with every validator vote signed by the validator's Ed25519 key. The consensus rewrite [Alpenglow (SIMD-0326)](https://github.com/solana-foundation/solana-improvement-documents/pull/326) introduces BLS12-381 aggregate signatures.
 
-**Current state.** Validator votes use Ed25519 on mainnet. Alpenglow rewrites consensus without changing the signature scheme.
+**Current state.** Validator votes use classical signatures on mainnet.
 
-**Planned future work.** Foundation-level acknowledgment of the threat exists; no consensus-specific proposal has been opened.
+**Planned future work.** The December 2026 plan commits to [Quantumglow](https://forklog.com/en/solana-and-zcash-accelerate-move-to-post-quantum-cryptography-after-nsa-warning/), an Anza project that replaces BLS12-381 with a hash-based scheme called **Ax**, from the same family as the NIST-approved XMSS, targeted for mainnet by the end of 2027.
 
 ## 3. P2P Networking
 
@@ -75,7 +76,7 @@ This is graded on the chain-provided primitive only. With the syscall proposal c
 
 **Current state.** No PQC verification primitive on mainnet, testnet, or behind a feature flag. The chain-provided syscall proposal is closed; the surviving Falcon path is application-level.
 
-**Planned future work.** SIMD-0461 can be reopened "when there is more demand"; SIMD-0563 (Keccak-f1600 syscall) would support an application-level verifier in the interim.
+**Planned future work.** The Solana Foundation's December 2026 milestone table lists a post-quantum verification syscall for Q1 2027 alongside the recovery-key program. SIMD-0563 (Keccak-f1600 syscall) would also speed application-level verifiers.
 
 ## 5. Other Features
 
@@ -95,7 +96,7 @@ This is graded on the chain-provided primitive only. With the syscall proposal c
 
 **Grade: F ❌**
 
-> Adding PQC alongside EC is not the same as retiring EC. For reference, Solana's PQC-adoption ratings per category are: Tx Signatures ⚠️, Consensus ⚠️, P2P ❌, On-Chain 🗺️, Other ❌.
+> Adding PQC alongside EC is not the same as retiring EC. For reference, Solana's PQC-adoption ratings per category are: Tx Signatures 🗺️, Consensus 🗺️, P2P ❌, On-Chain 🗺️, Other ❌.
 
 The [Foundation's April 27, 2026 statement](https://solana.com/news/quantum-readiness) is explicit: *"no change is required today or likely anytime soon."* The proposed wallet-migration sequence — research, then new wallets, then migrate existing wallets — does not impose mandatory deprecation, a fork date, or a scheduled retirement of Ed25519. SIMD-0461 frames **Falcon** as *"an alternative to the existing Ed25519 signatures,"* explicitly additive. Searches for `deprecate`, `sunset`, `retire`, or `remove ed25519` against the Solana Improvement Documents repository return no matches.
 
@@ -125,7 +126,7 @@ Searches across `firedancer-io`, `anza-xyz`, and `Syndica` for `post-quantum`, `
 
 ---
 
-_Generated on 22 Jun 2026 based on information as of 22 Jun 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

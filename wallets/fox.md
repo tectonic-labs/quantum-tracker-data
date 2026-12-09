@@ -18,7 +18,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | N/A | ➖ | Not Applicable |
 | Crypto Agility | No | ❌ | Not Engaged |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | No | ❌ | Not Engaged |
 | Contract PQC Support | No | ❌ | Not Engaged |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -50,9 +50,10 @@ The keystore is standard BIP-39 plus BIP-32 / SLIP-0044 / BIP-44 derivation, whi
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-None of the chains Fox Wallet supports currently enforces a protocol-level post-quantum signature scheme for user transactions. The wallet's chain catalogue is classical end to end, so there is no protocol-level post-quantum scheme for it to sign with. This column does not apply.
+**Rating: No** ❌
+
+Fox Wallet supports Sui (optional ML-DSA-65 signatures on mainnet since 9 December 2026). That chain now accepts a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that Fox Wallet signs with it or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -74,7 +75,7 @@ Audit history is limited: a CertiK penetration test is published in the vendor's
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

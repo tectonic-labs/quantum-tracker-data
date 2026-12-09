@@ -26,12 +26,14 @@ Each L1 is counted once, in its furthest-along adoption status. A chain listed u
 ## L1 blockchains (13)
 
 - ✅ **[Algorand](../chains/l1/algorand.md)**
+  - Tx Signatures — Implemented (native PQ accounts live on mainnet since the v5.0.0 upgrade, Aug 2026; supported in Pera Wallet)
   - On-Chain — Shipped (`falcon_verify` opcode live on mainnet since AVM v12 / consensus v41, Sept 2024)
   - Other (State Proofs) — Shipped (live since 2022)
-  - Tx Signatures — Roadmapped (opt-in live on mainnet since Nov 2025 via CLI; native PQ account PR #6639 open; no retail wallet ships PQC signing)
-- 🧪 **[TRON](../chains/l1/tron.md)** — Tx Signatures, Consensus, P2P, On-Chain — Testnet Live
+- 🧪 **[TRON](../chains/l1/tron.md)** — Tx Signatures, Consensus, On-Chain — Testnet Live
 - 🗺️ **[Ethereum](../chains/l1/ethereum.md)** — Tx Signatures, On-Chain — On Roadmap (EIP-7619, EIP-7592, EIP-8052 draft precompiles; ZKNox/ETHFALCON pure-Solidity demos)
-- 🗺️ **[Solana](../chains/l1/solana.md)** — On-Chain (verification syscall) — On Roadmap (SIMD-0461 syscall proposal closed unmerged June 2026; client PRs firedancer#9446 and solana-sdk#537 stale)
+- 🗺️ **[Solana](../chains/l1/solana.md)**
+  - On-Chain (verification syscall) — On Roadmap (SIMD-0461 syscall proposal closed unmerged June 2026; client PRs firedancer#9446 and solana-sdk#537 stale)
+  - Tx Signatures — On Roadmap (recovery-key program, target 31 March 2027)
 - ⚠️ **[Avalanche](../chains/l1/avalanche.md)** — Tx Signatures, Consensus, On-Chain — Discussed
 - ⚠️ **[Bitcoin](../chains/l1/bitcoin.md)** — Tx Signatures, On-Chain — Discussed (named in earlier BIP-360 drafts; algorithm spec factored out)
 - ⚠️ **[Cardano](../chains/l1/cardano.md)** — Tx Signatures, On-Chain — Discussed (CIP #1144 survey)
@@ -44,6 +46,6 @@ Each L1 is counted once, in its furthest-along adoption status. A chain listed u
 
 ---
 
-_Generated on 06 July 2026 from the L1 chain reports in this dataset._
+_Generated on 09 December 2026 from the L1 chain reports in this dataset._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_

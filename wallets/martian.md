@@ -18,7 +18,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | N/A | ➖ | Not Applicable |
 | Crypto Agility | No | ❌ | Not Engaged |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | No | ❌ | Not Engaged |
 | Contract PQC Support | N/A | ➖ | Not Applicable |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -46,9 +46,10 @@ We have found no public information indicating post-quantum migration activity f
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-Martian supports two chains — Aptos and Sui — and neither currently exposes an activated protocol-level post-quantum signature scheme for user transactions. Aptos's [AIP-137](https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137.md) post-quantum signing proposal is Accepted but not yet activated on mainnet, and Sui has no comparable proposal in flight. Because no chain Martian supports offers a protocol-level post-quantum signature for users to sign with today, this column does not apply.
+**Rating: No** ❌
+
+Martian supports Sui (optional ML-DSA-65 signatures on mainnet since 9 December 2026). That chain now accepts a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that Martian signs with it or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -70,7 +71,7 @@ No public security-disclosure venue (a bug-bounty page or canonical security con
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

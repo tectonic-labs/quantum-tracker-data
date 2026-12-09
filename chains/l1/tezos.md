@@ -13,46 +13,48 @@
 
 | Category | Grade | Icon | Status |
 |----------|:-----:|:----:|--------|
-| Transaction Signatures | D | ⚠️ | Discussed |
-| Consensus | F | ❌ | Not Discussed |
+| Transaction Signatures | B+ | 🧪 | Testnet Live |
+| Consensus | B | 🔧 | In Development |
 | P2P Networking | D | ⚠️ | Discussed |
 | On-Chain Logic | D | ⚠️ | Discussed |
-| Other Features | D | ⚠️ | Discussed |
+| Other Features | B | 🔧 | In Development |
 | EC Sunset | F | ❌ | Not Discussed |
 
-Tezos has a published preview proposal for a tz5 account type built on **ML-DSA-44** (Dilithium / FIPS 204), introduced by [Nomadic Labs on Tezos Agora in February 2026](https://forum.tezosagora.org/t/heads-up-post-quantum-user-keys/6980). The chain's [self-amending governance](https://docs.tezos.com/architecture/governance) means PQC additions can be ratified through on-chain voting rather than a contentious hard fork. The stated rationale for staging tz5 early is that cryptographic migrations are socially difficult, and pre-staging gives wallets, custodians, and tooling time to integrate.
+> **Testnet activity**: Ushuaianet, the public test network for the current Ushuaia protocol, has run tz5 accounts signing with **ML-DSA-44** since 16 July 2026. This is not yet active on mainnet.
 
-The picture today, however, is that all current account types (tz1–tz4), the Tenderbake consensus layer, the P2P NaCl encrypted channels, the Michelson on-chain signature opcodes, and additional features such as Smart Rollups, BLS aggregation, and Sapling privacy are all elliptic-curve or pairing based. No tz5 activation date has been published, no consensus PQC proposal has been drafted, and tz1–tz4 are explicitly slated to remain in the protocol indefinitely for backward compatibility.
+Tezos moved from a preview proposal to shipped code in 2026. The [Ushuaia protocol upgrade](https://spotlight.tezos.com/ushuaia-is-live/), activated on mainnet on 30 June 2026, added a new account type, tz5, that signs with **ML-DSA-44** (FIPS 204). It ships behind a feature flag that is switched on only for test networks so that wallets, custodians and tooling can adapt first, and tz5 opened for public testing on Ushuaianet in July. Tezos's [self-amending governance](https://docs.tezos.com/architecture/governance) means enabling it on mainnet can be ratified through on-chain voting.
+
+On 24 September 2026 Tezos engineering teams launched [Quantumnet](https://thequantuminsider.com/2026/09/24/tezos-launches-quantumnet-post-quantum-testnet/), a public experimental network that tests post-quantum versions of other parts of the protocol: attestation aggregation for consensus, randomness generation and data availability. The teams describe it as a first experiment, not a preview of a finalized mainnet upgrade. On mainnet today, tz1 to tz4 accounts, Tenderbake consensus, P2P channels, Michelson signature opcodes, Smart Rollups, BLS aggregation and Sapling remain elliptic-curve or pairing based.
 
 ## Proposed and Implemented PQC Algorithms
 
 | Algorithm | Replaces | Category | Status |
 |-----------|----------|----------|--------|
-| **ML-DSA-44** (Dilithium / FIPS 204) | Ed25519, secp256k1, P-256 (tz1/tz2/tz3) | Tx Signatures | Discussed (tz5 proposal preview, Feb 2026) |
+| **ML-DSA-44** (Dilithium / FIPS 204) | Ed25519, secp256k1, P-256 (tz1/tz2/tz3) | Tx Signatures | Testnet Live (tz5 on Ushuaianet; in mainnet protocol behind a flag) |
 
 ## 1. Transaction Signatures
 
-**Grade: D ⚠️**
 
-Tezos accounts today use Ed25519 (tz1, most common), secp256k1 (tz2, Bitcoin/Ethereum compatible), P-256 (tz3, NIST-standard with HSM support), or BLS12-381 (tz4, used for consensus aggregation and multisig). All four are elliptic-curve schemes; none are post-quantum.
+**Grade: B+ 🧪**
 
-In February 2026, [Nomadic Labs published a tz5 preview](https://forum.tezosagora.org/t/heads-up-post-quantum-user-keys/6980) on Tezos Agora proposing **ML-DSA-44** as a new account type. The proposal targets activation through Tezos's on-chain self-amending governance rather than a hard fork.
+Tezos accounts today use Ed25519 (tz1, most common), secp256k1 (tz2), P-256 (tz3) or BLS12-381 (tz4). All four are elliptic-curve schemes.
 
-**Current state.** Mainnet transactions sign with Ed25519 / secp256k1 / P-256 / BLS12-381. **ML-DSA-44** is in preview as tz5 with no scheduled activation date.
+The [Ushuaia upgrade](https://spotlight.tezos.com/ushuaia-is-live/) introduced tz5 accounts signing with **ML-DSA-44**. tz5 supports transfers, contract calls, delegation and staking, so wallets can adopt it as an ordinary account type. The feature flag keeps it available only on test networks for now.
 
-**Planned future work.** The tz5 proposal needs to advance through the on-chain amendment stages (Proposal Period → Exploration Vote → Cooldown → Promotion Vote → Adoption). No vote has been called.
+**Current state.** tz5 is live on the public Ushuaianet testnet and present in the mainnet protocol, but not yet enabled on mainnet. Mainnet transactions sign with Ed25519, secp256k1, P-256 or BLS12-381.
+
+**Planned future work.** Enabling tz5 on mainnet. Tezos has said the design lays groundwork for later key rotation from existing accounts.
 
 ## 2. Consensus
 
-**Grade: F ❌**
 
-[Tenderbake](https://octez.tezos.com/docs/quebec/consensus.html), Tezos's deterministic PBFT-variant consensus, signs blocks with Ed25519 (traditional bakers) or BLS12-381 aggregated signatures (tz4 consensus keys, enabled in the Seoul protocol). Both are elliptic-curve. A quantum break against either would let an attacker forge consensus messages.
+**Grade: B 🔧**
 
-No specific consensus PQC proposal has been published. Tezos's self-amendment in principle allows for parallel ML-DSA-44 consensus keys in a future amendment, mirroring the tz5 user-key approach, but no such amendment has been drafted.
+[Tenderbake](https://octez.tezos.com/docs/quebec/consensus.html), Tezos's deterministic BFT consensus, signs blocks with Ed25519 (traditional bakers) or BLS12-381 aggregated signatures (tz4 consensus keys). Both are elliptic-curve.
 
-**Current state.** Ed25519 baker signing and BLS12-381 (tz4) consensus aggregation. No PQ alternative drafted.
+**Current state.** Mainnet consensus remains Ed25519 and BLS12-381. [Quantumnet](https://spotlight.tezos.com/why-post-quantum-why-now/), a public experimental network, is testing post-quantum signature aggregation for attestations together with a round-robin baker selection method.
 
-**Planned future work.** Possible future amendment paralleling tz5; no draft published.
+**Planned future work.** Quantumnet is described as a first experiment rather than a preview of a scheduled amendment, so no mainnet timeline exists yet.
 
 ## 3. P2P Networking
 
@@ -80,6 +82,10 @@ The Tezos cryptography research roadmap notes that Michelson opcodes for **ML-DS
 
 ## 5. Other Features
 
+**Grade: B 🔧**
+
+[Quantumnet](https://thequantuminsider.com/2026/09/24/tezos-launches-quantumnet-post-quantum-testnet/) also tests post-quantum alternatives for randomness generation and for the Data Availability Layer, alongside the attestation aggregation work described under Consensus.
+
 ### Smart Rollups
 
 **Current state.** [Smart Rollups](https://octez.tezos.com/docs/active/smart_rollups.html) are permissionless rollups whose execution is verified on-chain via a Proof-generating Virtual Machine. Most current rollup kernels and examples use EC for user transactions; the architecture itself permits any signature scheme and is not bound to L1 crypto.
@@ -90,7 +96,7 @@ The Tezos cryptography research roadmap notes that Michelson opcodes for **ML-DS
 
 **Current state.** [BLS12-381 signature aggregation](https://research-development.nomadic-labs.com/files/cryptography.html) reduces consensus message size by combining ~200 individual attestations per block into a single aggregated signature. A quantum break against BLS12-381 would let an attacker forge aggregated attestations.
 
-**Planned future work.** No known post-quantum aggregation scheme matches BLS performance. A PQ migration would likely fall back to non-aggregated signatures (with higher network overhead) or threshold signatures, deployed in parallel with non-aggregating PQ consensus signing. No draft published.
+**Planned future work.** Quantumnet is testing a post-quantum replacement for attestation aggregation. No mainnet amendment has been drafted.
 
 ### Sapling Privacy
 
@@ -102,7 +108,7 @@ The Tezos cryptography research roadmap notes that Michelson opcodes for **ML-DS
 
 **Grade: F ❌**
 
-> Adding PQC alongside EC is not the same as retiring EC. For reference, Tezos's PQC-adoption ratings per category are: Tx Signatures ⚠️, Consensus ❌, P2P ⚠️, On-Chain ⚠️, Other ⚠️.
+> Adding PQC alongside EC is not the same as retiring EC. For reference, Tezos's PQC-adoption ratings per category are: Tx Signatures 🧪, Consensus 🔧, P2P ⚠️, On-Chain ⚠️, Other 🔧.
 
 The [tz5 proposal](https://forum.tezosagora.org/t/heads-up-post-quantum-user-keys/6980) explicitly states tz1/tz2/tz3/tz4 will remain in the protocol indefinitely for backward compatibility. Migration is opt-in: users voluntarily create tz5 accounts; existing accounts may rotate. No deprecation timeline is published, and Tezos cultural preference is for soft deprecation rather than forced migration. Sapling and BLS aggregation have no migration plan at all today.
 
@@ -123,7 +129,7 @@ PQ-relevant venues and proposals on the public record:
 
 ---
 
-_Generated on 03 Jun 2026 based on information as of 30 Apr 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

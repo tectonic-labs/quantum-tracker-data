@@ -17,20 +17,21 @@
 | Transaction Signatures | D | ⚠️ | Discussed |
 | Consensus | D | ⚠️ | Discussed |
 | P2P Networking | F | ❌ | Not Discussed |
-| On-Chain Logic | D | ⚠️ | Discussed |
+| On-Chain Logic | B | 🔧 | In Development |
 | Other Features | F | ❌ | Not Discussed |
 | EC Sunset | F | ❌ | Not Discussed |
 
 Avalanche is a Proof-of-Stake Layer 1 with a multi-chain architecture: the C-Chain (EVM-compatible smart contracts), X-Chain (UTXO-based asset transfers), and P-Chain (validator management and subnet coordination). It uses [Snowball consensus](https://arxiv.org/pdf/1906.08936), a probabilistic metastable BFT protocol with sub-sampled voting. In February 2026, a community proposal — [AIP-QR-001](https://forum.avax.network/t/acp-idea-staged-transition-to-quantum-resistant-cryptography-aip-qr-001/7055) — was submitted to the [Avalanche Community Proposals (ACP)](https://github.com/avalanche-foundation/ACPs) process, proposing a staged transition to quantum-resistant cryptography with hybrid classical + PQC signatures, PQC validator block signing, and new EVM precompiles for on-chain PQC verification.
 
-The proposal has a [pull request (#278)](https://github.com/avalanche-foundation/ACPs/pull/278) open on the ACP repository for technical review. It has not been accepted or committed to by Ava Labs. No timeline for implementation has been published, and the proposal remains in early review.
+The proposal has a [pull request (#278)](https://github.com/avalanche-foundation/ACPs/pull/278) open on the ACP repository for technical review. It has not been accepted. Separately, on 7 December 2026 [Ava Labs published](https://cryptobriefing.com/avalanche-quantum-resistance-efforts/) a working prototype of native **ML-DSA** signature verification inside the EVM ([libevm#329](https://github.com/ava-labs/libevm/pull/329)) and proposed optional post-quantum signing on the P-Chain and X-Chain. None of this is deployed on any network yet, and no dates have been given.
 
 ## Proposed and Implemented PQC Algorithms
 
 | Algorithm | Replaces | Category | Status |
 |-----------|----------|----------|--------|
 | **Falcon / FN-DSA** | ECDSA secp256k1 | Tx Signatures, Consensus, On-Chain | Discussed |
-| **Dilithium / ML-DSA** | ECDSA secp256k1 | Tx Signatures, Consensus, On-Chain | Discussed |
+| **Dilithium / ML-DSA** | ECDSA secp256k1 | Tx Signatures, Consensus | Discussed |
+| **ML-DSA** (FIPS 204, all three levels) | ECDSA secp256k1 (smart-wallet authorization) | On-Chain | In Development (libevm#329 prototype) |
 
 ## Transaction Signatures
 
@@ -60,13 +61,14 @@ We have found no public information indicating migration activity for Avalanche 
 
 ## On-Chain Logic
 
-**Grade: D ⚠️**
 
-The C-Chain provides standard [EVM precompiles](https://medium.com/avalancheavax/customizing-the-evm-with-stateful-precompiles-f44a34f39efd) including `ecrecover` (secp256k1 ECDSA recovery), `ecAdd`/`ecMul`/`ecPairing` (alt_bn128 elliptic curve operations for ZK-SNARK verification), and standard hash functions. [Subnet-EVM](https://docs.avax.network/build/subnet/deploy/custom-vm-subnet) allows stateful precompiles, meaning subnets could theoretically add PQC precompiles, but no production subnet has done so.
+**Grade: B 🔧**
 
-**Current state.** No PQC verification primitive exists on any Avalanche chain. Standard EC-based precompiles only.
+The C-Chain provides standard [EVM precompiles](https://medium.com/avalancheavax/customizing-the-evm-with-stateful-precompiles-f44a34f39efd) including `ecrecover`, `ecAdd`, `ecMul` and `ecPairing`. Subnet-EVM allows stateful precompiles, so individual L1s can add new verification functions.
 
-**Planned future work.** [AIP-QR-001](https://forum.avax.network/t/acp-idea-staged-transition-to-quantum-resistant-cryptography-aip-qr-001/7055) proposes EVM precompiled contracts at addresses `0x101` and `0x102` for native PQC signature verification. The proposal has not been accepted.
+**Current state.** Ava Labs has published [prototype code](https://github.com/ava-labs/libevm/pull/329) for native **ML-DSA** verification inside the EVM, supporting all three standardized security levels and compatible with existing smart contract wallets and multisigs. It is experimental and not enabled on any Avalanche network.
+
+**Planned future work.** Once enabled on the C-Chain or an EVM-compatible Avalanche L1, smart contract wallets could add post-quantum authentication without changing ordinary EVM transactions. Ava Labs has not given a deployment date. The community proposal [AIP-QR-001](https://forum.avax.network/t/acp-idea-staged-transition-to-quantum-resistant-cryptography-aip-qr-001/7055) separately proposes PQC precompiles at `0x101` and `0x102`.
 
 ## Other Features
 
@@ -82,7 +84,7 @@ The C-Chain provides standard [EVM precompiles](https://medium.com/avalancheavax
 
 **Grade: F ❌**
 
-Adding PQC alongside EC is not the same as retiring EC. For reference, this chain's PQC-adoption ratings per category are: Tx Signatures ⚠️, Consensus ⚠️, P2P ❌, On-Chain ⚠️, Other ❌.
+Adding PQC alongside EC is not the same as retiring EC. For reference, this chain's PQC-adoption ratings per category are: Tx Signatures ⚠️, Consensus ⚠️, P2P ❌, On-Chain 🔧, Other ❌.
 
 AIP-QR-001 proposes a hybrid model where both classical ECDSA and PQC signatures would coexist. The proposal does not address when EC signature acceptance would end. No EC removal schedule, deprecation timeline, or fork milestone has been published by Ava Labs.
 
@@ -95,7 +97,7 @@ Avalanche protocol upgrades are coordinated by Ava Labs through the [Avalanche C
 
 ---
 
-_Generated on 20 Jun 2026 based on information as of 20 Jun 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

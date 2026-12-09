@@ -14,7 +14,7 @@
 
 | Category | Grade | Icon | Status |
 |----------|:-----:|:----:|--------|
-| Transaction Signatures | F | ❌ | Not Discussed |
+| Transaction Signatures | B | 🔧 | In Development |
 | Consensus | A | ✅ | Shipped |
 | P2P Networking | F | ❌ | Not Discussed |
 | On-Chain Logic | F | ❌ | Not Discussed |
@@ -25,17 +25,24 @@ Zcash is a privacy-focused cryptocurrency using [Equihash](https://profincognito
 
 Zcash has the most active PQC specification effort of any chain in this survey. The NU7 network upgrade has 7 open ZIPs focused on "quantum recoverability" — allowing users to recover funds if EC breaks. At Consensus Miami (May 8, 2026), ZODL CEO Josh Swihart [announced](https://www.coindesk.com/tech/2026/05/08/zcash-to-roll-out-quantum-recoverable-wallets-within-a-month-go-quantum-proof-by-2027) that Zcash will ship quantum-recoverable wallets within one month (June 2026) and reach [full post-quantum status within 12 to 18 months](https://decrypt.co/367250/zcash-targeting-post-quantum-crypto-milestone-by-2027) (mid-2027 to late-2027). This is the second-fastest stated PQ-completion timeline among non-PQ-native chains.
 
-Zcash does not currently propose or implement any post-quantum cryptographic algorithms. The NU7 "quantum recoverability" effort is a mitigation strategy (fund recovery if EC breaks) rather than a full cryptographic migration.
+In December 2026 the effort reached transaction signatures. Zakura, a development group formed by the Project Tachyon and Valar Group teams, published [Bonsai](https://unchainedcrypto.com/zakura-aims-to-bring-post-quantum-bonsai-signatures-to-zcash-within-weeks/), a hash-based signature scheme for transparent addresses, and Zcash Labs said post-quantum transparent-address support would reach the [public testnet](https://cryptobriefing.com/zcash-post-quantum-transparent-addresses-testnet/) within days of 7 December, with mainnet projected around January 2027.
+
+## Proposed and Implemented PQC Algorithms
+
+| Algorithm | Replaces | Category | Status |
+|-----------|----------|----------|--------|
+| **Bonsai** (SLH-DSA / SPHINCS family, FIPS 205-based) | ECDSA secp256k1 (transparent addresses) | Tx Signatures | In Development |
 
 ## 1. Transaction Signatures
 
-**Grade: F ❌**
 
-Zcash supports two transaction types. Transparent addresses (t-addr) use secp256k1 ECDSA, identical to Bitcoin. Shielded addresses (z-addr) use EdDSA (ed25519) for spend authorization in both Sapling and Orchard pools. Both are EC-based and vulnerable to Shor's algorithm. No post-quantum signature scheme has been proposed for either transaction type.
+**Grade: B 🔧**
 
-**Current state.** All transaction signing is EC-based (secp256k1 for transparent, ed25519 for shielded).
+Zcash supports two transaction types. Transparent addresses (t-addr) use secp256k1 ECDSA, identical to Bitcoin. Shielded addresses (z-addr) use EdDSA-family signatures for spend authorization in the Sapling and Orchard pools. Both are elliptic-curve based.
 
-**Planned future work.** The full PQ roadmap (12-18 months) may eventually address transaction signatures, but no specific proposal has been published for this category.
+**Current state.** All mainnet transaction signing is still elliptic-curve based. [Bonsai](https://crypto.news/zcash-bonsai-quantum-resistant-signature-upgrade/), published on 3 December 2026, is a 160-bit hash-based scheme built on the SLH-DSA design, with 7,812-byte signatures and a demonstrated signing time of about 24 seconds on a Ledger hardware wallet. Zcash Labs announced on 7 December that post-quantum transparent-address support would reach the public testnet within about 48 hours. Published accounts differ on whether that first testnet release is Bonsai itself or a related hash-based opcode set.
+
+**Planned future work.** Zakura aims to ship Bonsai to Zcash within weeks, and developers have projected mainnet readiness around January 2027. Post-quantum signatures for the shielded pools remain under review.
 
 ## 2. Consensus
 
@@ -81,7 +88,7 @@ A quantum adversary could retroactively recover private input values from histor
 
 **Grade: C 🗺️**
 
-Adding PQC alongside EC is not the same as retiring EC. For reference, this chain's PQC-adoption ratings per category are: Tx Signatures ❌, Consensus ✅, P2P ❌, On-Chain ❌, Other 🔧.
+Adding PQC alongside EC is not the same as retiring EC. For reference, this chain's PQC-adoption ratings per category are: Tx Signatures 🔧, Consensus ✅, P2P ❌, On-Chain ❌, Other 🔧.
 
 Zcash's NU7 network upgrade is the most explicitly quantum-focused specification effort of any chain in this survey. ZIP 248 introduces a forward-compatible transaction format designed to accommodate future post-quantum signature schemes. ZIP 2005 defines the quantum recoverability deployment plan. The [announced commitment to full post-quantum status within 12 to 18 months](https://decrypt.co/367250/zcash-targeting-post-quantum-crypto-milestone-by-2027) represents a concrete timeline — the second-fastest among non-PQ-native chains.
 
@@ -107,7 +114,7 @@ PQC-related governance activity:
 
 ---
 
-_Generated on 03 Jun 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 

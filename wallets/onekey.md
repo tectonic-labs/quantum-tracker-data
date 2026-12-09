@@ -18,7 +18,7 @@
 |--------|:------:|:----:|--------|
 | PQC Stance | Yes | ✅ | Shipped |
 | Crypto Agility | Yes-but | *️⃣ | In Progress |
-| Protocol PQC | N/A | ➖ | Not Applicable |
+| Protocol PQC | No | ❌ | Not Engaged |
 | Contract PQC Support | No | ❌ | Not Engaged |
 | Off-Chain PQC | No | ❌ | Not Engaged |
 
@@ -59,9 +59,10 @@ OneKey's signing devices are closed signers: there is no plugin system, no custo
 
 ## Protocol PQC
 
-**Rating: N/A** ➖
 
-This column measures whether the wallet signs user transactions with a chain's protocol-level post-quantum scheme on a post-quantum-native chain. None of the post-quantum-native chains tracked appear in OneKey's coin catalog, so there is no supported chain on which a protocol-level post-quantum transaction could be signed. Algorand is in OneKey's catalog, but Algorand's post-quantum element is a validator-side in-protocol feature; user transactions on Algorand use Ed25519, which is what OneKey signs. With no supported chain offering a protocol-level post-quantum signature path for user transactions, this column does not apply.
+**Rating: No** ❌
+
+OneKey supports NEAR (optional ML-DSA-65 keys on mainnet since 20 July 2026), Sui (optional ML-DSA-65 signatures on mainnet since 9 December 2026) and Algorand (native Falcon-1024 accounts on mainnet since August 2026). These chains now accept a post-quantum signature scheme for user transactions at the protocol level, so this column applies. We have found no public information indicating that OneKey signs with these schemes or is working toward doing so. If we are mistaken and an effort exists that we have missed, we would like to hear about it. See the contact link in the footer.
 
 ## Contract PQC Support
 
@@ -85,7 +86,7 @@ For security, OneKey directs bug reports through its help center and a `security
 
 ---
 
-_Generated on 16 May 2026 based on information as of 11 May 2026._
+_Generated on 9 Dec 2026 based on information as of 9 Dec 2026._
 
 _[Propose a correction or update](https://github.com/tectonic-labs/quantum-tracker-data/issues/new?template=data-correction.yml)_
 
